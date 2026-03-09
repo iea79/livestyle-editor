@@ -1,0 +1,9 @@
+.vscode/**
+.vscode-test/**
+**/*.map
+.git*
+# node_modules упаковываются vsce из dependencies
+*.vsix
+.prettierrc
+*.md
+!README.md

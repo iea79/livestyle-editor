@@ -1,0 +1,73 @@
+{
+    "name": "livestyle-sync",
+    "displayName": "LiveStyle Sync",
+    "description": "Отправляет CSS/SCSS в браузер при изменении в редакторе (WebSocket)",
+    "version": "0.1.1",
+    "publisher": "livestyle",
+    "engines": {
+        "vscode": "^1.74.0"
+    },
+    "categories": [
+        "Other"
+    ],
+    "activationEvents": [
+        "onStartupFinished"
+    ],
+    "main": "./extension.js",
+    "scripts": {
+        "build": "npx vsce package"
+    },
+    "license": "MIT",
+    "devDependencies": {
+        "@vscode/vsce": "^3.2.1"
+    },
+    "dependencies": {
+        "less": "^4.2.0",
+        "postcss": "^8.4.31",
+        "sass": "^1.69.0",
+        "ws": "^8.14.2"
+    },
+    "contributes": {
+        "configuration": {
+            "title": "LiveStyle Sync",
+            "properties": {
+                "livestyleSync.port": {
+                    "type": "number",
+                    "default": 8765,
+                    "description": "Порт WebSocket-сервера"
+                },
+                "livestyleSync.compiledCssPath": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "default": [],
+                    "description": "Пути к скомпилированным CSS (относительно корня). При изменении SCSS правила по селекторам подставляются во все эти файлы и отправляются в браузер. Пример: [\"css/main.css\", \"css/vendor.css\"]"
+                },
+                "livestyleSync.debug": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Писать отладочные сообщения в панель Output (канал LiveStyle Sync)"
+                }
+            }
+        },
+        "commands": [
+            {
+                "command": "livestyleSync.start",
+                "title": "LiveStyle Sync: запустить сервер"
+            },
+            {
+                "command": "livestyleSync.stop",
+                "title": "LiveStyle Sync: остановить сервер"
+            },
+            {
+                "command": "livestyleSync.toggle",
+                "title": "LiveStyle Sync: вкл/выкл сервер"
+            },
+            {
+                "command": "livestyleSync.restart",
+                "title": "LiveStyle Sync: перезапустить сервер"
+            }
+        ]
+    }
+}
