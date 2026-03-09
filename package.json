@@ -2,7 +2,7 @@
     "name": "livestyle-sync",
     "displayName": "LiveStyle Sync",
     "description": "Отправляет CSS/SCSS в браузер при изменении в редакторе (WebSocket)",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "publisher": "livestyle",
     "engines": {
         "vscode": "^1.74.0"
@@ -43,6 +43,14 @@
                     },
                     "default": [],
                     "description": "Пути к скомпилированным CSS (относительно корня). При изменении SCSS правила по селекторам подставляются во все эти файлы и отправляются в браузер. Пример: [\"css/main.css\", \"css/vendor.css\"]"
+                },
+                "livestyleSync.scssIncludePaths": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "default": [],
+                    "description": "Дополнительные include-пути для SCSS (относительно корня проекта или абсолютные). Используются для поиска файлов с переменными и mixin-ами при @use/@import."
                 },
                 "livestyleSync.debug": {
                     "type": "boolean",

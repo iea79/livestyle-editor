@@ -71,7 +71,25 @@ function compileScssToCss(text, filePath) {
     }
     try {
         const options = { style: 'expanded' };
-        if (filePath) options.loadPaths = [path.dirname(filePath)];
+        const loadPaths = [];
+        const root = vscode.workspace.workspaceFolders?.[0]?.uri?.fsPath;
+        if (root) {
+            loadPaths.push(root);
+            loadPaths.push(path.join(root, 'scss'));
+            const cfg = vscode.workspace.getConfiguration('livestyleSync');
+            const extra = cfg.get('scssIncludePaths');
+            if (Array.isArray(extra)) {
+                extra.forEach((p) => {
+                    if (typeof p !== 'string') return;
+                    const trimmed = p.trim();
+                    if (!trimmed) return;
+                    const abs = path.isAbsolute(trimmed) ? trimmed : path.join(root, trimmed);
+                    loadPaths.push(abs);
+                });
+            }
+        }
+        if (filePath) loadPaths.push(path.dirname(filePath));
+        if (loadPaths.length) options.loadPaths = loadPaths;
         const result = sass.compileString(text, options);
         return result.css;
     } catch (err) {
